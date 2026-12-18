@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full-resolution original retains its alpha. A single layer avoids the
+     opaque backing and mask clipping imposed by AdaptiveIconDrawable. The small
+     fractional inset scales with the launcher request instead of shrinking at
+     small icon sizes. Fractional insets are available from API 26. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/phantom_logo_original"
+    android:inset="3%" />

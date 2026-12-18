@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Android 12 splash icon has 240dp bounds with an icon background.
+     Keep the original bitmap and fit the shield inside the 160dp safe circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/phantom_logo_original"
+    android:inset="48dp" />

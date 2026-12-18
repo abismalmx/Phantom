@@ -1,0 +1,113 @@
+<div align="center">
+
+<img src="docs/assets/phantom-logo.png" alt="Phantom" width="140" height="140" />
+
+# Phantom — Android work-profile privacy controls
+
+[![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-1.9-blueviolet)](https://kotlinlang.org/)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+
+**Phantom manages a separate Android work profile from a local vault interface.**  
+*This is a community fork of Shelter with additional vault and profile controls.*
+
+<strong>English</strong> | <a href="README.es.md">Español</a>
+
+📖 <strong>User guide:</strong> <a href="docs/user-guide.en.md">English</a> • <a href="docs/user-guide.es.md">Español</a><br />
+💻 <strong>Developer guide:</strong> <a href="docs/developer-guide.en.md">English</a> • <a href="docs/developer-guide.es.md">Español</a>
+
+</div>
+
+## Contents
+
+- [Overview](#overview) · [What makes it different](#what-makes-it-different) · [Features](#features)
+- [Privacy and security](#privacy-and-security) · [Requirements](#requirements) · [Install](#install)
+- [Build and develop](#build-and-develop) · [Data locations](#where-your-data-lives) · [Status and limits](#status-and-known-limits)
+- [Documentation](#documentation) · [License](#license) · [Acknowledgements](#acknowledgements)
+
+## Overview
+
+Phantom is an Android app that uses the platform's managed work profile to isolate selected apps. The main code is Java and Kotlin, with Jetpack Compose for the vault interface. App state is stored on the device; Android's work-profile boundary provides the app separation. Phantom does not provide a cloud account or sync service.
+
+## What makes it different
+
+| Capability | Phantom | Android work profile by itself |
+| --- | --- | --- |
+| Manage app freezing, cloning and profile actions | Phantom UI and device-policy service | System settings or separate tools |
+| Vault lock and decoy actions | Optional PIN, duress PIN and biometrics | Not provided by the profile container |
+| Privacy controls | Profile policy toggles and optional Shizuku bridge | Varies by Android build and device owner |
+
+## Features
+
+### Work profile
+
+- Clone supported apps between the personal and work profiles.
+- Freeze, unfreeze, launch and batch-freeze work apps.
+- Create unfreeze-and-launch shortcuts.
+
+### Vault and privacy
+
+- Master PIN, optional duress PIN, biometric unlock and configurable lock timeout.
+- Screen-capture protection, profile interaction controls and optional quarantine controls.
+- Temporary permission timers, gallery metadata cleanup and optional Shizuku-powered AppOps.
+
+### Network and appearance
+
+- Optional VPN lockdown modes for supported VPN apps; Phantom does not include a VPN transport.
+- Launcher disguises for Phantom, Calculator, Notes and Clock.
+- English and Spanish app text, with Automatic, English and Spanish selection in Settings.
+
+## Privacy and security
+
+Phantom runs on the device and uses Android device-policy APIs to manage a work profile. Vault secrets are protected with Android Keystore-backed encrypted storage; the PIN verifier uses PBKDF2-HMAC-SHA256. Optional Shizuku features require the user to install and authorize Shizuku. Work-profile isolation depends on the Android implementation and device vendor. These controls do not make a compromised operating system trustworthy.
+
+## Requirements
+
+| Target | Requirement |
+| --- | --- |
+| Android device | Android 7.0 / API 24 or later; managed profiles must be supported and available |
+| Build environment | JDK 17 and Android SDK Platform 35; Gradle Wrapper is included |
+| Optional advanced controls | Shizuku and its user-granted service, only for features that request it |
+
+## Install
+
+A locally built debug APK is included at [releases/Phantom-1.0.5-debug.apk](releases/Phantom-1.0.5-debug.apk), with a [SHA-256 checksum](releases/Phantom-1.0.5-debug.apk.sha256). It is debug-signed, not a Play Store release. Install it through Android's package installer or ADB on a test device. Work-profile provisioning is a separate Android setup flow; read the [user guide](docs/user-guide.en.md) before using it. To update an existing install, keep the same signing identity and package ID (`dev.phantom.app`).
+
+## Build and develop
+
+Run from the repository root:
+
+| Command | Purpose |
+| --- | --- |
+| `./gradlew assembleDebug` | Build a debug APK under `app/build/outputs/apk/debug/` |
+| `./gradlew lintDebug` | Run Android lint |
+| `./gradlew testDebugUnitTest` | Run local unit tests (currently the visual-review test source has unresolved Compose references; see status) |
+| `bash scripts/build-apk.sh --check` | Check release-script prerequisites and version metadata without building |
+| `bash scripts/build-apk.sh` | Build and verify a versioned debug APK in `.apk-build-*` |
+
+The checked-in APK build script verifies package metadata, ZIP structure, debug signature and SHA-256 checksum. Debug builds replace the default version code with a timestamp. See the [developer guide](docs/developer-guide.en.md) for the source map and release details.
+
+## Where your data lives
+
+Phantom stores app data in Android's private app storage. Android stores work-profile apps and their data in the managed profile. Vault secrets use Android Keystore-backed encrypted preferences. Uninstalling or deleting the work profile removes profile data; export/backup of vault secrets is not provided by Phantom.
+
+## Status and known limits
+
+The source identifies the app as version 1.0.5 (`versionCode` 6); debug APK metadata uses a build-time version-code override. The included debug package was built locally and checked for package metadata, ZIP structure, signature and SHA-256. Unit-test compilation currently fails in `VaultVisualReviewTest` because Compose UI references are unresolved. Emulator visual verification was not completed because the available Android 34 AVDs stopped during boot. Work-profile behavior varies across OEM Android builds.
+
+## Documentation
+
+| Document | English | Spanish |
+| --- | --- | --- |
+| User guide | [User guide](docs/user-guide.en.md) | [Guía de usuario](docs/user-guide.es.md) |
+| Developer guide | [Developer guide](docs/developer-guide.en.md) | [Guía de desarrollo](docs/developer-guide.es.md) |
+| Third-party licenses | [Notices](THIRD-PARTY-NOTICES.md) | [Notices](THIRD-PARTY-NOTICES.md) |
+| Interface review | [Screenshots and notes](docs/INTERFAZ.md) | [Capturas y notas](docs/INTERFAZ.md) |
+
+## License
+
+This fork retains the existing GNU GPL version 3 terms and notices from Shelter. See [`LICENSE`](LICENSE), the [upstream project](https://gitea.angry.im/PeterCxy/Shelter), and [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html).
+
+## Acknowledgements
+
+Phantom is a fork of [Shelter by Peter Cxy](https://gitea.angry.im/PeterCxy/Shelter). It also uses AndroidX, Jetpack Compose, Material Components, Shizuku, and the Inter and Bricolage fonts. See [third-party notices](THIRD-PARTY-NOTICES.md).

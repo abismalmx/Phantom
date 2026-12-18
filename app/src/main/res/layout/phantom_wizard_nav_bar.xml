@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <Button
+        android:id="@+id/wizard_nav_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_margin="12dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:background="@drawable/bg_wizard_back"
+        android:textColor="@color/phantom_wizard_on_surface"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:stateListAnimator="@null"
+        android:text="@string/wizard_back" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/wizard_nav_next"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_margin="12dp"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:background="@drawable/bg_wizard_next"
+        android:textColor="@color/phantom_wizard_on_primary"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:stateListAnimator="@null"
+        android:text="@string/wizard_next" />
+
+</merge>

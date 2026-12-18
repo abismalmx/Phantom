@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ splash: a high-resolution logo on pure black. The default
+         adaptive-icon layer is a small bitmap and was visibly upscaled. -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowSplashScreenBackground">@color/phantom_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/phantom_splash_icon</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/phantom_splash_bg</item>
+    </style>
+</resources>

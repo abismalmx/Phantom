@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Plus (top-left) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,27h5v16h-5zM28.5,32.5h16v5h-16z" />
+    <!-- Minus (top-right) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M64,33h15v4.5h-15z" />
+    <!-- Multiply (bottom-left) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31.5,64.5l3,-3l4,4l4,-4l3,3l-4,4l4,4l-3,3l-4,-4l-4,4l-3,-3l4,-4z" />
+    <!-- Equals pill (bottom-right) -->
+    <path
+        android:fillColor="#FFFB8C00"
+        android:pathData="M71.5,56a12.5,12.5 0 1,0 0,25a12.5,12.5 0 1,0 0,-25z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M65,64.5h13v3.2h-13zM65,70h13v3.2h-13z" />
+</vector>
