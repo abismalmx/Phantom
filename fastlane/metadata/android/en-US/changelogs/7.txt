@@ -1,0 +1,1 @@
+Update source, translation, and issue links to Phantom's repository. Remove the upstream donation link. Prepare release build metadata for F-Droid.

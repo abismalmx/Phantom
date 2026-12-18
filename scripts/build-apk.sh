@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_dir"
-version=1.0.5
+version=1.0.6
 case "${1:-}" in
   '') check_only=false ;;
   --check) check_only=true ;;

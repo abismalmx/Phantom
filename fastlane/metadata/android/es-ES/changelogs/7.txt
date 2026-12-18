@@ -1,0 +1,1 @@
+Actualiza los enlaces de código, traducciones e incidencias a Phantom. Elimina el enlace de donación del upstream. Prepara metadatos de compilación release para F-Droid.

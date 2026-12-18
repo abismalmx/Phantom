@@ -1,0 +1,1 @@
+Añade selección de idioma (Automático, Inglés y Español). Actualiza Ajustes y los recursos de idioma.

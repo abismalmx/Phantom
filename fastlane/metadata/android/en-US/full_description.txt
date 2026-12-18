@@ -1,0 +1,9 @@
+Phantom helps you manage Android's Work Profile from a privacy-focused vault.
+
+• Clone, freeze, unfreeze, and launch apps in supported profiles.
+• Protect the vault with a master PIN, optional duress PIN, biometrics, and automatic locking.
+• Configure profile privacy controls and temporary permissions.
+• Choose Automatic, English, or Spanish for the app language.
+• Use optional Shizuku integration for supported advanced controls.
+
+Requires Android 7.0 or later and a device that supports Work Profiles. Shizuku is optional.

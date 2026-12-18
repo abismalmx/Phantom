@@ -97,7 +97,7 @@ Phantom stores app data in Android's private app storage. Android stores work-pr
 
 ## Status and known limits
 
-The source identifies the app as version 1.0.5 (`versionCode` 6); debug APK metadata uses a build-time version-code override. The included debug package was built locally and checked for package metadata, ZIP structure, signature and SHA-256. Unit-test compilation currently fails in `VaultVisualReviewTest` because Compose UI references are unresolved. Emulator visual verification was not completed because the available Android 34 AVDs stopped during boot. Work-profile behavior varies across OEM Android builds.
+The source identifies the app as version 1.0.6 (`versionCode` 7); debug APK metadata uses a build-time version-code override. The checked-in debug package is 1.0.5. Version 1.0.6 compiles as an unsigned release APK from source. Unit-test compilation currently fails in `VaultVisualReviewTest` because Compose UI references are unresolved. Emulator visual verification was not completed because the available Android 34 AVDs stopped during boot. Work-profile behavior varies across OEM Android builds.
 
 ## Documentation
 

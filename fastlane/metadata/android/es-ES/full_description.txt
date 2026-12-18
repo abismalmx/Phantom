@@ -1,0 +1,9 @@
+Phantom te ayuda a administrar el perfil de trabajo de Android desde una bóveda centrada en la privacidad.
+
+• Clona, congela, descongela y abre apps en perfiles compatibles.
+• Protege la bóveda con PIN principal, PIN de coacción opcional, biometría y bloqueo automático.
+• Configura controles de privacidad del perfil y permisos temporales.
+• Elige Automático, Inglés o Español para el idioma de la app.
+• Usa la integración opcional con Shizuku para ciertos controles avanzados.
+
+Requiere Android 7.0 o posterior y un dispositivo compatible con perfiles de trabajo. Shizuku es opcional.

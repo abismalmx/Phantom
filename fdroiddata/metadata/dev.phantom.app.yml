@@ -1,0 +1,29 @@
+Categories:
+  - Security
+  - System
+License: GPL-3.0-only
+AuthorName: abismalmx
+Name: Phantom
+Summary: Android work profile and vault manager
+Description: |
+  Manage apps in a separate Android work profile from a privacy-focused vault.
+  Features include app cloning and freezing, vault authentication, profile
+  privacy controls, temporary permissions, and optional Shizuku integration.
+  Requires Android 7.0 or later and a device that supports work profiles.
+WebSite: https://github.com/abismalmx/Phantom
+SourceCode: https://github.com/abismalmx/Phantom
+IssueTracker: https://github.com/abismalmx/Phantom/issues
+RepoType: git
+Repo: https://github.com/abismalmx/Phantom.git
+UpdateCheckMode: Tags
+AutoUpdateMode: Version v%v
+CurrentVersion: 1.0.6
+CurrentVersionCode: 7
+Builds:
+  - versionName: 1.0.6
+    versionCode: 7
+    commit: v1.0.6
+    gradle:
+      - yes
+    scandelete:
+      - releases/Phantom-1.0.5-debug.apk

@@ -97,7 +97,7 @@ Phantom guarda sus datos en el almacenamiento privado de Android. Android mantie
 
 ## Estado y límites conocidos
 
-El código identifica la app como versión 1.0.5 (`versionCode` 6); el APK debug reemplaza el código de versión al compilar. El APK debug incluido se generó localmente y se comprobó su paquete, estructura ZIP, firma y SHA-256. La compilación de pruebas falla actualmente en `VaultVisualReviewTest` porque no resuelve referencias a la interfaz Compose. No se completó la comprobación visual en emulador: los AVD Android 34 disponibles se cerraron durante el arranque. El comportamiento del perfil de trabajo varía entre fabricantes.
+El código identifica la app como versión 1.0.6 (`versionCode` 7); el APK debug reemplaza el código de versión al compilar. El APK debug incluido es la versión 1.0.5. La versión 1.0.6 compila desde el código como APK release sin firmar. La compilación de pruebas falla actualmente en `VaultVisualReviewTest` porque no resuelve referencias a la interfaz Compose. No se completó la comprobación visual en emulador: los AVD Android 34 disponibles se cerraron durante el arranque. El comportamiento del perfil de trabajo varía entre fabricantes.
 
 ## Documentación
 

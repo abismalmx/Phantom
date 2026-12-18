@@ -1,0 +1,1 @@
+Add app-language selection (Automatic, English, and Spanish). Update the Settings interface and language resources.
