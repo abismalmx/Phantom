@@ -21,7 +21,7 @@
 ## Contents
 
 - [Overview](#overview) · [What makes it different](#what-makes-it-different) · [Features](#features)
-- [Privacy and security](#privacy-and-security) · [Requirements](#requirements) · [Install](#install)
+- [Privacy and security](#privacy-and-security) · [Security fixes over Shelter](#security-fixes-over-shelter) · [Requirements](#requirements) · [Install](#install)
 - [Build and develop](#build-and-develop) · [Data locations](#where-your-data-lives) · [Status and limits](#status-and-known-limits)
 - [Documentation](#documentation) · [License](#license) · [Acknowledgements](#acknowledgements)
 
@@ -60,6 +60,10 @@ Phantom is an Android app that uses the platform's managed work profile to isola
 ## Privacy and security
 
 Phantom runs on the device and uses Android device-policy APIs to manage a work profile. Vault secrets are protected with Android Keystore-backed encrypted storage; the PIN verifier uses PBKDF2-HMAC-SHA256. Optional Shizuku features require the user to install and authorize Shizuku. Work-profile isolation depends on the Android implementation and device vendor. These controls do not make a compromised operating system trustworthy.
+
+## Security fixes over Shelter
+
+Phantom hardens inherited Shelter components, including cross-profile message authentication, forwarded-action tokens, File Shuttle path checks, device-policy result handling, setup-screen capture protection, and Android backup exclusions. The [security hardening note](docs/security-hardening.md#security-hardening-over-shelter) covers only these inherited-code corrections and their verification limits; it excludes Phantom-only features and unresolved findings.
 
 ## Requirements
 
@@ -103,6 +107,7 @@ The source identifies the app as version 1.0.5 (`versionCode` 6); debug APK meta
 | Developer guide | [Developer guide](docs/developer-guide.en.md) | [Guía de desarrollo](docs/developer-guide.es.md) |
 | Third-party licenses | [Notices](THIRD-PARTY-NOTICES.md) | [Notices](THIRD-PARTY-NOTICES.md) |
 | Interface review | [Screenshots and notes](docs/INTERFAZ.md) | [Capturas y notas](docs/INTERFAZ.md) |
+| Security hardening over Shelter | [Summary](docs/security-hardening.md#security-hardening-over-shelter) | [Resumen](docs/security-hardening.md#endurecimiento-de-seguridad-respecto-a-shelter) |
 
 ## License
 

@@ -21,7 +21,7 @@
 ## Contenido
 
 - [Resumen](#resumen) · [Diferencias](#qué-lo-distingue) · [Funciones](#funciones)
-- [Privacidad y seguridad](#privacidad-y-seguridad) · [Requisitos](#requisitos) · [Instalación](#instalación)
+- [Privacidad y seguridad](#privacidad-y-seguridad) · [Correcciones de seguridad sobre Shelter](#correcciones-de-seguridad-sobre-shelter) · [Requisitos](#requisitos) · [Instalación](#instalación)
 - [Compilar y desarrollar](#compilar-y-desarrollar) · [Datos](#dónde-se-guardan-tus-datos) · [Estado y límites](#estado-y-límites-conocidos)
 - [Documentación](#documentación) · [Licencia](#licencia) · [Agradecimientos](#agradecimientos)
 
@@ -60,6 +60,10 @@ Phantom es una app Android que usa el perfil de trabajo administrado por la plat
 ## Privacidad y seguridad
 
 Phantom funciona en el dispositivo y usa las API de administración de Android para gestionar un perfil de trabajo. Los secretos de la bóveda se protegen con almacenamiento cifrado respaldado por Android Keystore; el verificador del PIN usa PBKDF2-HMAC-SHA256. Las funciones opcionales de Shizuku requieren instalarlo y autorizarlo. El aislamiento depende de la implementación Android y del fabricante. Estos controles no convierten en confiable un sistema operativo comprometido.
+
+## Correcciones de seguridad sobre Shelter
+
+Phantom refuerza componentes heredados de Shelter, como la autenticación de mensajes entre perfiles, los tokens para acciones reenviadas, las comprobaciones de rutas de File Shuttle, la verificación del resultado de políticas, la protección de capturas del asistente y la exclusión de copias Android. El [resumen de endurecimiento](docs/security-hardening.md#endurecimiento-de-seguridad-respecto-a-shelter) describe solo estas correcciones al código heredado y sus límites de verificación; excluye funciones propias de Phantom y hallazgos sin resolver.
 
 ## Requisitos
 
@@ -103,6 +107,7 @@ El código identifica la app como versión 1.0.5 (`versionCode` 6); el APK debug
 | Guía de desarrollo | [Developer guide](docs/developer-guide.en.md) | [Guía de desarrollo](docs/developer-guide.es.md) |
 | Licencias de terceros | [Avisos](THIRD-PARTY-NOTICES.md) | [Avisos](THIRD-PARTY-NOTICES.md) |
 | Revisión de interfaz | [Capturas y notas](docs/INTERFAZ.md) | [Screenshots and notes](docs/INTERFAZ.md) |
+| Correcciones de seguridad sobre Shelter | [Summary](docs/security-hardening.md#security-hardening-over-shelter) | [Resumen](docs/security-hardening.md#endurecimiento-de-seguridad-respecto-a-shelter) |
 
 ## Licencia
 
