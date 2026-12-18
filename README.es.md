@@ -75,7 +75,7 @@ Phantom refuerza componentes heredados de Shelter, como la autenticación de men
 
 ## Instalación
 
-Se incluye un APK debug compilado localmente en [releases/Phantom-1.0.5-debug.apk](releases/Phantom-1.0.5-debug.apk), junto con su [checksum SHA-256](releases/Phantom-1.0.5-debug.apk.sha256). Tiene firma debug; no es una publicación de Play Store. Instálalo con el instalador Android o ADB en un dispositivo de prueba. Crear el perfil de trabajo es un flujo separado de Android; consulta la [guía de usuario](docs/user-guide.es.md) antes de usarlo. Para actualizar una instalación, conserva la misma identidad de firma y el ID `dev.phantom.app`.
+Se incluye un APK debug compilado localmente en [releases/Phantom-1.0.6-debug.apk](releases/Phantom-1.0.6-debug.apk), junto con su [checksum SHA-256](releases/Phantom-1.0.6-debug.apk.sha256). Tiene firma debug; no es una publicación de Play Store. Instálalo con el instalador Android o ADB en un dispositivo de prueba. Crear el perfil de trabajo es un flujo separado de Android; consulta la [guía de usuario](docs/user-guide.es.md) antes de usarlo. Para actualizar una instalación, conserva la misma identidad de firma y el ID `dev.phantom.app`.
 
 ## Compilar y desarrollar
 
@@ -97,7 +97,7 @@ Phantom guarda sus datos en el almacenamiento privado de Android. Android mantie
 
 ## Estado y límites conocidos
 
-El código identifica la app como versión 1.0.6 (`versionCode` 7); el APK debug reemplaza el código de versión al compilar. El APK debug incluido es la versión 1.0.5. La versión 1.0.6 compila desde el código como APK release sin firmar. La compilación de pruebas falla actualmente en `VaultVisualReviewTest` porque no resuelve referencias a la interfaz Compose. No se completó la comprobación visual en emulador: los AVD Android 34 disponibles se cerraron durante el arranque. El comportamiento del perfil de trabajo varía entre fabricantes.
+El código identifica la app como versión 1.0.6 (`versionCode` 7); el APK debug reemplaza el código de versión al compilar. El APK debug incluido es la versión 1.0.6. La versión 1.0.6 también compila desde el código como APK release sin firmar. La compilación de pruebas falla actualmente en `VaultVisualReviewTest` porque no resuelve referencias a la interfaz Compose. No se completó la comprobación visual en emulador: los AVD Android 34 disponibles se cerraron durante el arranque. El comportamiento del perfil de trabajo varía entre fabricantes.
 
 ## Documentación
 

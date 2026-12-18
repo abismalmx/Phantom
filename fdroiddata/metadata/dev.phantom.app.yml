@@ -26,4 +26,4 @@ Builds:
     gradle:
       - yes
     scandelete:
-      - releases/Phantom-1.0.5-debug.apk
+      - releases/Phantom-1.0.6-debug.apk
