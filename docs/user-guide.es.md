@@ -40,6 +40,22 @@ Lista: usa Android 7/API 24 o posterior, confirma que tu ROM admite perfiles adm
 
 Compila o consigue un APK debug de una fuente confiable, instala `dev.phantom.app` y sigue el asistente Android para crear el perfil de trabajo. Pulsa la notificación de Phantom si el sistema pide completar la configuración. **Resultado esperado:** Phantom abre el panel e indica que el perfil está conectado.
 
+### Protección de pantalla personal en Android 13 o posterior
+
+«Protección de pantalla personal» usa un servicio de accesibilidad. En Android 13 o posterior, el sistema bloquea la activación de servicios de accesibilidad de apps instaladas fuera de una tienda con el aviso **Configuración restringida**. Desactivar los demás controles de Phantom no elimina ese bloqueo: es una política de Android.
+
+Para esta funcionalidad, instala o actualiza Phantom por ADB y concede el permiso de ajustes restringidos para el perfil personal:
+
+```bash
+adb install -r releases/Phantom-1.0.6-debug.apk
+adb shell appops set dev.phantom.app ACCESS_RESTRICTED_SETTINGS allow
+adb shell appops get dev.phantom.app ACCESS_RESTRICTED_SETTINGS
+```
+
+La última orden debe mostrar `ACCESS_RESTRICTED_SETTINGS: allow`. Después abre **Ajustes → Accesibilidad → Protección de pantalla personal** y actívalo. `adb install -r` actualiza la app conservando tus datos. Si desinstalas y reinstalas Phantom, repite el comando de `appops`.
+
+Alternativamente, si ya intentaste activar el servicio y aparece el aviso, puedes usar **Ajustes → Apps → Phantom → ⋮ → Permitir ajustes restringidos**.
+
 ## 5. Primer inicio
 
 El panel resume los espacios personal y de trabajo, el estado del perfil y acciones urgentes. La navegación inferior abre Apps, Privacidad y Ajustes. Si no existe un perfil, usa la acción de configuración del panel. **Resultado esperado:** el panel refleja el estado real del perfil.
@@ -59,6 +75,8 @@ En **Ajustes**, configura un PIN principal antes de activar las protecciones de 
 ## 9. Controles de privacidad
 
 En **Privacidad**, activa solo controles que comprendas. Incluye capturas de pantalla, portapapeles/interacción entre perfiles, cámara, micrófono, USB/depuración, enlaces entre apps y permisos temporales. Algunas políticas necesitan un perfil activo o privilegios de propietario.
+
+La **Protección de pantalla personal** requiere el servicio de accesibilidad «Protección de pantalla personal». En Android 13 o posterior, instálala o actualízala por ADB y concede `ACCESS_RESTRICTED_SETTINGS` como se describe en la sección 4.
 
 ## 10. Funciones opcionales de Shizuku
 
@@ -90,7 +108,7 @@ Phantom no documenta atajos de teclado propios. La navegación Android y los tec
 
 ## 17. Solución de problemas
 
-Si el asistente indica que ya existe un perfil, revisa Ajustes Android antes de borrar nada. Si un control no está disponible, comprueba el estado de propietario del perfil y los permisos requeridos. Si Shizuku está inactivo, reconéctalo e inténtalo de nuevo. Si una app no se clona, prueba su tienda dentro del perfil de trabajo si está disponible.
+Si el asistente indica que ya existe un perfil, revisa Ajustes Android antes de borrar nada. Si un control no está disponible, comprueba el estado de propietario del perfil y los permisos requeridos. Si Shizuku está inactivo, reconéctalo e inténtalo de nuevo. Si una app no se clona, prueba su tienda dentro del perfil de trabajo si está disponible. Si al activar **Protección de pantalla personal** aparece **Configuración restringida**, aplica el procedimiento ADB de la sección 4; es una restricción de Android, no un fallo de Phantom.
 
 ## 18. Límites conocidos
 

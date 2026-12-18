@@ -69,6 +69,16 @@ Shizuku integration lives in `privilege/ShizukuPrivilegeBridge.kt`; it is option
 
 `PolicyHardeningManager` applies device-policy restrictions such as capture, camera, microphone, USB/debugging and profile interaction where Android permits. `Zero-Bridge` reduces cross-profile pathways. Each policy must check owner state and handle OEM/API differences.
 
+**Personal screen protection** in the personal profile uses `PersonalCaptureGuardService` (`app/src/main/java/dev/phantom/app/security/capture/PersonalCaptureGuardService.kt`), an `AccessibilityService` that keeps a `TYPE_ACCESSIBILITY_OVERLAY` window with `FLAG_SECURE`. The “Set up accessibility” button only opens `Settings.ACTION_ACCESSIBILITY_SETTINGS` (`VaultViewModel.openPersonalCaptureAccessibilitySettings`). The app cannot lift the **Restricted setting** prompt that Android 13+ applies to apps installed outside an app store by itself; for development, install or update over ADB and grant the AppOp:
+
+```bash
+adb install -r releases/Phantom-1.0.6-debug.apk
+adb shell appops set dev.phantom.app ACCESS_RESTRICTED_SETTINGS allow
+adb shell appops get dev.phantom.app ACCESS_RESTRICTED_SETTINGS
+```
+
+`adb install -r` preserves app data. Verify the AppOp reports `allow` before enabling the service in **Settings → Accessibility → Personal screen protection**; uninstalling and reinstalling resets the permission. On Android 13+ you can also allow it from **Settings → Apps → Phantom → ⋮ → Allow restricted settings**.
+
 ## 12. Background and maintenance subsystem
 
 Freeze queue/watchdog code schedules deferred freeze operations. Temporary permission jobs and alarms revoke eligible grants. Gallery sanitization scans media metadata and rewrites supported formats without recoding image pixels. Respect cancellation, storage permissions and profile ownership.
@@ -103,4 +113,4 @@ Keep changes focused, preserve upstream notices, use resource strings for user-f
 
 ## 20. Troubleshooting
 
-If Gradle cannot locate SDK 35, install that platform and Build Tools 35.0.0 or set a local `sdk.dir` (do not commit it). If the wrapper reports JDK incompatibility, use JDK 17–21. If tests fail on unresolved Compose symbols, repair test source wiring before claiming tests pass. If provisioning fails, check for an existing profile and OEM restrictions.
+If Gradle cannot locate SDK 35, install that platform and Build Tools 35.0.0 or set a local `sdk.dir` (do not commit it). If the wrapper reports JDK incompatibility, use JDK 17–21. If tests fail on unresolved Compose symbols, repair test source wiring before claiming tests pass. If provisioning fails, check for an existing profile and OEM restrictions. If **Restricted setting** appears while enabling accessibility, apply the `ACCESS_RESTRICTED_SETTINGS` AppOp described in section 11.

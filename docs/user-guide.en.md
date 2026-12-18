@@ -40,6 +40,22 @@ Checklist: use Android 7/API 24 or newer, ensure your ROM supports managed profi
 
 Build or obtain a debug APK from a trusted maintainer, install `dev.phantom.app`, then follow Android’s work-profile provisioning prompts. Tap Phantom’s notification if the system asks you to finish provisioning. **Expected result:** Phantom opens its dashboard and reports the work profile connected.
 
+### Personal screen protection on Android 13 or later
+
+**Personal screen protection** uses an accessibility service. On Android 13 or later, the system blocks enabling accessibility services for apps installed outside an app store with a **Restricted setting** message. Turning off other Phantom controls does not remove that block: it is an Android policy.
+
+For this feature, install or update Phantom over ADB and grant the restricted-settings permission for the personal profile:
+
+```bash
+adb install -r releases/Phantom-1.0.6-debug.apk
+adb shell appops set dev.phantom.app ACCESS_RESTRICTED_SETTINGS allow
+adb shell appops get dev.phantom.app ACCESS_RESTRICTED_SETTINGS
+```
+
+The last command must print `ACCESS_RESTRICTED_SETTINGS: allow`. Then open **Settings → Accessibility → Personal screen protection** and enable it. `adb install -r` updates the app while keeping your data. If you uninstall and reinstall Phantom, run the `appops` command again.
+
+Alternatively, after trying to enable the service and seeing the prompt, you can use **Settings → Apps → Phantom → ⋮ → Allow restricted settings**.
+
 ## 5. First run
 
 The dashboard summarizes personal and work spaces, profile connection state, and urgent actions. The bottom navigation opens Apps, Privacy, and Settings. If no profile exists, use the setup action shown on the dashboard. **Expected result:** the dashboard reflects the real profile state.
@@ -59,6 +75,8 @@ In **Settings**, configure a master PIN before enabling vault protections. Store
 ## 9. Privacy controls
 
 In **Privacy**, enable only controls you understand. Available controls include screen capture, clipboard/profile interaction, camera, microphone, USB/debugging, app linking and temporary permissions. Some policies require an active work profile or device-owner privileges.
+
+**Personal screen protection** requires the “Personal screen protection” accessibility service. On Android 13 or later, install or update Phantom over ADB and grant `ACCESS_RESTRICTED_SETTINGS` as described in section 4.
 
 ## 10. Optional Shizuku features
 
@@ -90,7 +108,7 @@ Phantom does not document app-specific keyboard shortcuts. Android system naviga
 
 ## 17. Troubleshooting
 
-If setup says a profile already exists, inspect Android Settings before removing anything. If a policy toggle is unavailable, check profile-owner status and required permissions. If Shizuku controls are inactive, reconnect Shizuku and retry. If an app will not clone, use its store inside the work profile if available.
+If setup says a profile already exists, inspect Android Settings before removing anything. If a policy toggle is unavailable, check profile-owner status and required permissions. If Shizuku controls are inactive, reconnect Shizuku and retry. If an app will not clone, use its store inside the work profile if available. If **Restricted setting** appears when enabling **Personal screen protection**, follow the ADB procedure in section 4; it is an Android restriction, not a Phantom bug.
 
 ## 18. Known limits
 

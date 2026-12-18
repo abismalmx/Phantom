@@ -69,6 +69,16 @@ La integración Shizuku vive en `privilege/ShizukuPrivilegeBridge.kt`; es opcion
 
 `PolicyHardeningManager` aplica restricciones de administración como capturas, cámara, micrófono, USB/depuración e interacción entre perfiles cuando Android lo permite. `Zero-Bridge` reduce rutas entre perfiles. Cada política debe verificar propietario y gestionar diferencias OEM/API.
 
+La **Protección de pantalla personal** del perfil personal usa `PersonalCaptureGuardService` (`app/src/main/java/dev/phantom/app/security/capture/PersonalCaptureGuardService.kt`), un `AccessibilityService` que mantiene una ventana `TYPE_ACCESSIBILITY_OVERLAY` con `FLAG_SECURE`. El botón «Configurar accesibilidad» solo abre `Settings.ACTION_ACCESSIBILITY_SETTINGS` (`VaultViewModel.openPersonalCaptureAccessibilitySettings`). La app no puede levantar por sí misma la restricción **Configuración restringida** que Android 13+ aplica a apps instaladas fuera de una tienda; para desarrollo, instala o actualiza por ADB y concede el AppOp:
+
+```bash
+adb install -r releases/Phantom-1.0.6-debug.apk
+adb shell appops set dev.phantom.app ACCESS_RESTRICTED_SETTINGS allow
+adb shell appops get dev.phantom.app ACCESS_RESTRICTED_SETTINGS
+```
+
+`adb install -r` conserva los datos. Verifica que el AppOp quede en `allow` antes de activar el servicio en **Ajustes → Accesibilidad → Protección de pantalla personal**; desinstalar y reinstalar reinicia el permiso. En Android 13+ también se puede permitir desde **Ajustes → Apps → Phantom → ⋮ → Permitir ajustes restringidos**.
+
 ## 12. Tareas en segundo plano y mantenimiento
 
 La cola/watchdog de congelado agenda operaciones diferidas. Los trabajos y alarmas de permisos temporales revocan permisos que cumplen condiciones. El saneamiento de galería analiza metadatos y reescribe formatos compatibles sin recodificar píxeles. Respeta cancelación, permisos de almacenamiento y propietario del perfil.
@@ -103,4 +113,4 @@ Mantén los cambios acotados, conserva avisos upstream, usa recursos para textos
 
 ## 20. Solución de problemas
 
-Si Gradle no encuentra SDK 35, instala esa plataforma y Build Tools 35.0.0 o configura un `sdk.dir` local (no lo subas). Si el wrapper rechaza el JDK, usa JDK 17–21. Si fallan pruebas por símbolos Compose, corrige la configuración del código de pruebas antes de afirmar que pasan. Si falla el alta del perfil, revisa perfiles existentes y restricciones OEM.
+Si Gradle no encuentra SDK 35, instala esa plataforma y Build Tools 35.0.0 o configura un `sdk.dir` local (no lo subas). Si el wrapper rechaza el JDK, usa JDK 17–21. Si fallan pruebas por símbolos Compose, corrige la configuración del código de pruebas antes de afirmar que pasan. Si falla el alta del perfil, revisa perfiles existentes y restricciones OEM. Si aparece **Configuración restringida** al activar la accesibilidad, aplica el AppOp `ACCESS_RESTRICTED_SETTINGS` descrito en la sección 11.
