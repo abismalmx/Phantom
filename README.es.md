@@ -8,7 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-blueviolet)](https://kotlinlang.org/)
 [![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-blue.svg)](LICENSE)
 
-<a href="https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1"><img src="https://www.virustotal.com/favicon.ico" alt="VirusTotal" height="20" /> Análisis de VirusTotal</a> · <a href="https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b"><img src="https://www.hybrid-analysis.com/favicon.svg" alt="Hybrid Analysis" height="20" /> Análisis de Hybrid Analysis</a>
+<a href="https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1"><img src="https://www.virustotal.com/favicon.ico" alt="VirusTotal" height="20" /> Análisis de <span translate="no">VirusTotal</span></a> · <a href="https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b"><img src="https://www.hybrid-analysis.com/favicon.svg" alt="Hybrid Analysis" height="20" /> Análisis de <span translate="no">Hybrid Analysis</span></a>
 
 **Phantom administra un perfil de trabajo Android desde una bóveda local.**  
 *Es un fork comunitario de Shelter con controles adicionales de bóveda y perfil.*
