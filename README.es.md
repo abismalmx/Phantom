@@ -8,6 +8,8 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-blueviolet)](https://kotlinlang.org/)
 [![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-blue.svg)](LICENSE)
 
+<a href="https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1"><img src="https://www.virustotal.com/favicon.ico" alt="VirusTotal" height="20" /> Análisis de VirusTotal</a> · <a href="https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b"><img src="https://www.hybrid-analysis.com/favicon.svg" alt="Hybrid Analysis" height="20" /> Análisis de Hybrid Analysis</a>
+
 **Phantom administra un perfil de trabajo Android desde una bóveda local.**  
 *Es un fork comunitario de Shelter con controles adicionales de bóveda y perfil.*
 
@@ -60,6 +62,16 @@ Phantom es una app Android que usa el perfil de trabajo administrado por la plat
 ## Privacidad y seguridad
 
 Phantom funciona en el dispositivo y usa las API de administración de Android para gestionar un perfil de trabajo. Los secretos de la bóveda se protegen con almacenamiento cifrado respaldado por Android Keystore; el verificador del PIN usa PBKDF2-HMAC-SHA256. Las funciones opcionales de Shizuku requieren instalarlo y autorizarlo. El aislamiento depende de la implementación Android y del fabricante. Estos controles no convierten en confiable un sistema operativo comprometido.
+
+### Análisis antivirus y permisos sensibles
+
+El APK debug incluido (`releases/Phantom-1.0.6-debug.apk`, SHA-256 `ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b`) tiene informes públicos en [VirusTotal](https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1) y [Hybrid Analysis](https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b). Algunos resultados señalan permisos sensibles. Una alerta basada en permisos o análisis estático no demuestra por sí sola que haya malware: esos permisos corresponden a funciones de Phantom. No se puede garantizar el resultado de todos los antivirus, que puede cambiar según el motor y la fecha del análisis.
+
+- `RECEIVE_BOOT_COMPLETED`: permite reanudar después de reiniciar Android el watchdog de congelación si quedó una cola de apps pendiente. No inicia una tarea general de vigilancia.
+- `WRITE_EXTERNAL_STORAGE` (y, en Android moderno, el acceso especial a archivos que la función solicita): se usa en el perfil de trabajo para File Shuttle y para limpiar metadatos de fotos y vídeos de la galería. La función de galería omite el trabajo si no tiene acceso al almacenamiento.
+- `SYSTEM_ALERT_WINDOW`: File Shuttle lo solicita para poder iniciar la actividad de selección de archivos entre perfiles cuando Android restringe el inicio de actividades desde segundo plano. No es una función de anuncios ni de superposición permanente.
+
+Por eso, las marcas que aparecen en Hybrid Analysis como persistencia o permisos potencialmente peligrosos son compatibles con el comportamiento declarado de la app y no bastan para concluir que el APK sea malicioso. Revisa los informes vinculados para ver los resultados actuales de cada motor.
 
 ## Correcciones de seguridad sobre Shelter
 

@@ -8,6 +8,8 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-blueviolet)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
+<a href="https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1"><img src="https://www.virustotal.com/favicon.ico" alt="VirusTotal" height="20" /> VirusTotal scan</a> · <a href="https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b"><img src="https://www.hybrid-analysis.com/favicon.svg" alt="Hybrid Analysis" height="20" /> Hybrid Analysis scan</a>
+
 **Phantom manages a separate Android work profile from a local vault interface.**  
 *This is a community fork of Shelter with additional vault and profile controls.*
 
@@ -60,6 +62,16 @@ Phantom is an Android app that uses the platform's managed work profile to isola
 ## Privacy and security
 
 Phantom runs on the device and uses Android device-policy APIs to manage a work profile. Vault secrets are protected with Android Keystore-backed encrypted storage; the PIN verifier uses PBKDF2-HMAC-SHA256. Optional Shizuku features require the user to install and authorize Shizuku. Work-profile isolation depends on the Android implementation and device vendor. These controls do not make a compromised operating system trustworthy.
+
+### Antivirus scans and sensitive permissions
+
+The included debug APK (`releases/Phantom-1.0.6-debug.apk`, SHA-256 `ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b`) has public reports on [VirusTotal](https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1) and [Hybrid Analysis](https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b). Some results flag sensitive permissions. A permission or static-analysis alert alone does not prove malware; these permissions support Phantom features. Results cannot be guaranteed across all antivirus products, and may change by engine and scan date.
+
+- `RECEIVE_BOOT_COMPLETED` lets Android restart the freeze watchdog after reboot if a queue of apps was still pending. It does not start general-purpose monitoring.
+- `WRITE_EXTERNAL_STORAGE` (and, on modern Android, the special file access requested by the feature) is used in the work profile by File Shuttle and to remove metadata from gallery photos and videos. The gallery sanitizer skips its work when storage access is unavailable.
+- `SYSTEM_ALERT_WINDOW` is requested by File Shuttle so it can launch the cross-profile file picker when Android restricts starting activities from the background. It is not used for ads or a persistent overlay.
+
+For this reason, Hybrid Analysis labels related to persistence or potentially dangerous permissions are consistent with the app's documented behavior and are not enough by themselves to conclude that the APK is malicious. See the linked reports for each scanner's current results.
 
 ## Security fixes over Shelter
 
