@@ -65,13 +65,13 @@ Phantom funciona en el dispositivo y usa las API de administración de Android p
 
 ### Análisis antivirus y permisos sensibles
 
-El APK debug incluido (`releases/Phantom-1.0.6-debug.apk`, SHA-256 `ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b`) tiene informes públicos en [VirusTotal](https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1) y [Hybrid Analysis](https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b). Algunos resultados señalan permisos sensibles. Una alerta basada en permisos o análisis estático no demuestra por sí sola que haya malware: esos permisos corresponden a funciones de Phantom. No se puede garantizar el resultado de todos los antivirus, que puede cambiar según el motor y la fecha del análisis.
+El APK debug incluido (`releases/Phantom-1.0.6-debug.apk`, SHA-256 `ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b`) tiene informes públicos en [VirusTotal](https://www.virustotal.com/gui/file/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b?nocache=1) y [Hybrid Analysis](https://hybrid-analysis.com/sample/ad0ffbf6bb8f7e040b83ff8827eb55dc6e7514bf09bb26ae965cf537a7fce48b). Phantom no es malware. Los permisos señalados corresponden a funciones legítimas de Phantom. No se puede garantizar el resultado de todos los antivirus, que puede cambiar según el motor y la fecha del análisis.
 
 - `RECEIVE_BOOT_COMPLETED`: permite reanudar después de reiniciar Android el watchdog de congelación si quedó una cola de apps pendiente. No inicia una tarea general de vigilancia.
 - `WRITE_EXTERNAL_STORAGE` (y, en Android moderno, el acceso especial a archivos que la función solicita): se usa en el perfil de trabajo para File Shuttle y para limpiar metadatos de fotos y vídeos de la galería. La función de galería omite el trabajo si no tiene acceso al almacenamiento.
 - `SYSTEM_ALERT_WINDOW`: File Shuttle lo solicita para poder iniciar la actividad de selección de archivos entre perfiles cuando Android restringe el inicio de actividades desde segundo plano. No es una función de anuncios ni de superposición permanente.
 
-Por eso, las marcas que aparecen en Hybrid Analysis como persistencia o permisos potencialmente peligrosos son compatibles con el comportamiento declarado de la app y no bastan para concluir que el APK sea malicioso. Revisa los informes vinculados para ver los resultados actuales de cada motor.
+Las marcas de Hybrid Analysis sobre persistencia o permisos potencialmente peligrosos son falsos positivos: Phantom no es malware. Revisa los informes vinculados para ver los resultados actuales de cada motor.
 
 ## Correcciones de seguridad sobre Shelter
 
