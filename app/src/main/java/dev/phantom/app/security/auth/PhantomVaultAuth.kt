@@ -50,6 +50,13 @@ object PhantomVaultAuth {
             lastError = "PIN length must be ${PinHasher.MIN_PIN_LENGTH}..${PinHasher.MAX_PIN_LENGTH}"
             return false
         }
+        if (hasDuressPin()) {
+            val length = SecureStorageManager.getString(SecureStorageManager.KEY_DURESS_PIN_LENGTH)?.toIntOrNull()
+            if (length == null || pin.length != length) {
+                lastError = "Configure the duress PIN again before changing the master PIN length"
+                return false
+            }
+        }
         // Master and duress must never collide
         if (evaluate(pin) == VaultAuthCore.PinVerdict.DURESS) {
             lastError = "Master PIN must differ from duress PIN"
@@ -58,6 +65,7 @@ object PhantomVaultAuth {
         val salt = PinHasher.newSalt()
         SecureStorageManager.setString(SecureStorageManager.KEY_MASTER_PIN_SALT, hex(salt))
         SecureStorageManager.setString(SecureStorageManager.KEY_MASTER_PIN_HASH, hex(PinHasher.hash(pin, salt)))
+        SecureStorageManager.setString(SecureStorageManager.KEY_MASTER_PIN_LENGTH, pin.length.toString())
         return true
     }
 
@@ -67,6 +75,11 @@ object PhantomVaultAuth {
             lastError = "PIN length must be ${PinHasher.MIN_PIN_LENGTH}..${PinHasher.MAX_PIN_LENGTH}"
             return false
         }
+        val masterLength = SecureStorageManager.getString(SecureStorageManager.KEY_MASTER_PIN_LENGTH)?.toIntOrNull()
+        if (masterLength == null || pin.length != masterLength) {
+            lastError = if (masterLength == null) "Unlock with the master PIN before setting a duress PIN" else "Duress PIN must have the same length as the master PIN"
+            return false
+        }
         if (evaluate(pin) != VaultAuthCore.PinVerdict.NONE) {
             lastError = "Duress PIN must differ from master PIN"
             return false
@@ -74,6 +87,7 @@ object PhantomVaultAuth {
         val salt = PinHasher.newSalt()
         SecureStorageManager.setString(SecureStorageManager.KEY_DURESS_PIN_SALT, hex(salt))
         SecureStorageManager.setString(SecureStorageManager.KEY_DURESS_PIN_HASH, hex(PinHasher.hash(pin, salt)))
+        SecureStorageManager.setString(SecureStorageManager.KEY_DURESS_PIN_LENGTH, pin.length.toString())
         SecureStorageManager.setString(SecureStorageManager.KEY_DURESS_ACTION, action.name)
         return true
     }
@@ -82,6 +96,7 @@ object PhantomVaultAuth {
     fun clearDuressPin() {
         SecureStorageManager.remove(SecureStorageManager.KEY_DURESS_PIN_HASH)
         SecureStorageManager.remove(SecureStorageManager.KEY_DURESS_PIN_SALT)
+        SecureStorageManager.remove(SecureStorageManager.KEY_DURESS_PIN_LENGTH)
         SecureStorageManager.remove(SecureStorageManager.KEY_DURESS_ACTION)
     }
 
@@ -106,6 +121,7 @@ object PhantomVaultAuth {
         }
         when (verdict) {
             VaultAuthCore.PinVerdict.MASTER -> {
+                SecureStorageManager.setString(SecureStorageManager.KEY_MASTER_PIN_LENGTH, pin.length.toString())
                 resetPinAttempts()
                 setState(VaultLockState.UNLOCKED_REAL)
             }

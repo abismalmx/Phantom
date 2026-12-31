@@ -21,6 +21,8 @@ object SecureStorageManager {
     const val KEY_MASTER_PIN_SALT = "vault_master_pin_salt"
     const val KEY_DURESS_PIN_HASH = "vault_duress_pin_hash"
     const val KEY_DURESS_PIN_SALT = "vault_duress_pin_salt"
+    const val KEY_MASTER_PIN_LENGTH = "vault_master_pin_length"
+    const val KEY_DURESS_PIN_LENGTH = "vault_duress_pin_length"
     const val KEY_DURESS_ACTION = "vault_duress_action"
     const val KEY_BIOMETRIC_ENABLED = "vault_biometric_enabled"
     const val KEY_DISGUISE = "disguise_active_alias"

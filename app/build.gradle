@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 android {
     compileSdk 35
@@ -10,13 +11,26 @@ android {
         applicationId "dev.phantom.app"
         minSdkVersion 24
         targetSdkVersion 35
-        versionCode 7
-        versionName "1.0.6"
+        versionCode 8
+        versionName "1.0.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    def signingDir = new File(System.getProperty('user.home'), 'Documentos/Coding/Firmas/Phantom')
+    def signingPasswordFile = new File(signingDir, 'phantom-release-password.txt')
+    signingConfigs {
+        release {
+            storeFile new File(signingDir, 'phantom-release.p12')
+            storePassword signingPasswordFile.exists() ? signingPasswordFile.text.trim() : null
+            keyAlias 'phantom'
+            keyPassword storePassword
+            storeType 'PKCS12'
+        }
     }
 
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -52,10 +66,6 @@ android {
         aidl true
         compose true
         buildConfig true
-    }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion '1.5.14'
     }
 
     packagingOptions {
