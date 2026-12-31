@@ -19,6 +19,8 @@
 💻 <strong>Guía de desarrollo:</strong> <a href="docs/developer-guide.en.md">English</a> • <a href="docs/developer-guide.es.md">Español</a>
 
 
+<p><strong>Vídeo de presentación · Español</strong></p>
+
 <a href="https://github.com/abismalmx/Phantom/raw/refs/heads/main/docs/assets/presentacion/phantom-es.mp4"><img src="docs/assets/presentacion/phantom-es.jpg" alt="Descargar la presentación (con sonido)" width="720" /></a>
 
 [▶ Descargar la presentación (con sonido)](https://github.com/abismalmx/Phantom/raw/refs/heads/main/docs/assets/presentacion/phantom-es.mp4)
