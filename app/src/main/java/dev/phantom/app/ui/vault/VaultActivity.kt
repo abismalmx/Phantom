@@ -1,6 +1,8 @@
 package dev.phantom.app.ui.vault
 
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
@@ -12,12 +14,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
 import dev.phantom.app.R
+import dev.phantom.app.BuildConfig
+import dev.phantom.app.update.ReleaseUpdateChecker
 import dev.phantom.app.privilege.ShizukuPrivilegeBridge
 import dev.phantom.app.security.auth.PhantomVaultAuth
 import dev.phantom.app.security.auth.ScreenSecurity
@@ -140,6 +145,36 @@ private fun PhantomRoot(vm: VaultViewModel, activity: AppCompatActivity, onSetup
     val servicesReady by vm.servicesReady.collectAsState()
     val pendingShortcut by vm.pendingShortcutPkg.collectAsState()
     var tab by rememberSaveable { mutableStateOf(0) }
+
+    var availableUpdate by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        availableUpdate = ReleaseUpdateChecker.latestNewerThan(BuildConfig.VERSION_NAME)
+    }
+    if (availableUpdate != null &&
+        (lockState == VaultLockState.UNLOCKED_REAL || !prefs.vaultConfigured) &&
+        lockState != VaultLockState.UNLOCKED_DECOY && lockState != VaultLockState.LOCKED
+    ) {
+        AlertDialog(
+            onDismissRequest = { availableUpdate = null },
+            title = { Text(stringResource(R.string.ph_updates_title)) },
+            text = { Text(stringResource(R.string.ph_updates_available, availableUpdate.orEmpty())) },
+            confirmButton = {
+                TextButton(onClick = {
+                    try {
+                        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ReleaseUpdateChecker.RELEASES_URL)))
+                    } catch (_: ActivityNotFoundException) {
+                        // No browser is available on this device.
+                    }
+                    availableUpdate = null
+                }) { Text(stringResource(R.string.ph_updates_open)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { availableUpdate = null }) {
+                    Text(stringResource(R.string.ph_cancel))
+                }
+            }
+        )
+    }
 
     val snackbarState = androidx.compose.runtime.remember { androidx.compose.material3.SnackbarHostState() }
     LaunchedEffect(lockState) {

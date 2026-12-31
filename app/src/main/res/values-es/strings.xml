@@ -363,4 +363,10 @@
     <string name="ph_language_auto">Automático</string>
     <string name="ph_language_english">Inglés</string>
     <string name="ph_language_spanish">Español</string>
+    <string name="ph_updates_title">Actualizaciones</string>
+    <string name="ph_updates_description">Buscar automáticamente nuevas versiones en GitHub al abrir Phantom.</string>
+    <string name="ph_updates_check">Buscar actualizaciones</string>
+    <string name="ph_updates_checking">Buscando…</string>
+    <string name="ph_updates_available">Hay una nueva versión disponible: %1$s</string>
+    <string name="ph_updates_open">Abrir releases en GitHub</string>
 </resources>

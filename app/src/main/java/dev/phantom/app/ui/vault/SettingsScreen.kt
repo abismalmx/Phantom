@@ -22,6 +22,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -30,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -43,6 +47,7 @@ import dev.phantom.app.security.auth.PhantomVaultAuth
 import dev.phantom.app.security.disguise.Disguise
 import dev.phantom.app.security.policy.PolicyFlags
 import dev.phantom.app.security.vpn.VpnMode
+import dev.phantom.app.update.ReleaseUpdateChecker
 
 @Composable
 fun SettingsScreen(vm: VaultViewModel, decoy: Boolean) {
@@ -274,6 +279,8 @@ fun SettingsScreen(vm: VaultViewModel, decoy: Boolean) {
             )
         }
 
+        UpdateSettings()
+
         SectionCard(stringResource(R.string.ph_language_title)) {
             Text(
                 stringResource(R.string.ph_language_description),
@@ -395,6 +402,45 @@ fun SettingsScreen(vm: VaultViewModel, decoy: Boolean) {
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun UpdateSettings() {
+    val context = LocalContext.current
+    var request by remember { mutableStateOf(0) }
+    var checking by remember { mutableStateOf(false) }
+    var update by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(request) {
+        checking = true
+        update = ReleaseUpdateChecker.latestNewerThan(BuildConfig.VERSION_NAME)
+        checking = false
+    }
+
+    SectionCard(stringResource(R.string.ph_updates_title)) {
+        Text(
+            stringResource(R.string.ph_updates_description),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        TextButton(onClick = { request++ }, enabled = !checking) {
+            Text(stringResource(if (checking) R.string.ph_updates_checking else R.string.ph_updates_check))
+        }
+        update?.let { version ->
+            Text(
+                stringResource(R.string.ph_updates_available, version),
+                style = MaterialTheme.typography.bodyMedium
+            )
+            TextButton(onClick = {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(ReleaseUpdateChecker.RELEASES_URL))
+                try {
+                    context.startActivity(intent)
+                } catch (_: android.content.ActivityNotFoundException) {
+                    // No browser is available on this device.
+                }
+            }) { Text(stringResource(R.string.ph_updates_open)) }
+        }
     }
 }
 
