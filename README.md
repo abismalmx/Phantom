@@ -19,9 +19,9 @@
 💻 <strong>Developer guide:</strong> <a href="docs/developer-guide.en.md">English</a> • <a href="docs/developer-guide.es.md">Español</a>
 
 
-<a href="docs/assets/presentacion/phantom-en.mp4"><img src="docs/assets/presentacion/phantom-en.jpg" alt="Watch the presentation (with sound)" width="720" /></a>
+<a href="https://github.com/abismalmx/Phantom/raw/refs/heads/main/docs/assets/presentacion/phantom-en.mp4"><img src="docs/assets/presentacion/phantom-en.jpg" alt="Download the presentation (with sound)" width="720" /></a>
 
-[▶ Watch the presentation (with sound)](docs/assets/presentacion/phantom-en.mp4)
+[▶ Download the presentation (with sound)](https://github.com/abismalmx/Phantom/raw/refs/heads/main/docs/assets/presentacion/phantom-en.mp4)
 
 </div>
 
