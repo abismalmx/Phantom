@@ -18,6 +18,11 @@
 📖 <strong>Guía de usuario:</strong> <a href="docs/user-guide.en.md">English</a> • <a href="docs/user-guide.es.md">Español</a><br />
 💻 <strong>Guía de desarrollo:</strong> <a href="docs/developer-guide.en.md">English</a> • <a href="docs/developer-guide.es.md">Español</a>
 
+
+<a href="docs/assets/presentacion/phantom-es.mp4"><img src="docs/assets/presentacion/phantom-es.jpg" alt="Ver la presentación (con sonido)" width="720" /></a>
+
+[▶ Ver la presentación (con sonido)](docs/assets/presentacion/phantom-es.mp4)
+
 </div>
 
 ## Contenido
